@@ -1,0 +1,19 @@
+{% extends "admin/change_list.html" %}
+{% load static %}
+{% block title %}Zgłoszenia · {{ dzial_pracownika }} · Kasownik Uwag{% endblock %}
+{% block extrastyle %}{{ block.super }}{% include "zgloszenia/panel/styl.html" %}{% endblock %}
+{% block extrahead %}{{ block.super }}<script src="{% static 'zgloszenia/panel_wiersze.js' %}" defer></script>{% endblock %}
+{% block header %}{% include "zgloszenia/panel/naglowek.html" %}{% endblock %}
+{% block dark-mode-vars %}{% endblock %}
+{% block nav-sidebar %}{% endblock %}
+{% block content_subtitle %}{% endblock %}
+{% block breadcrumbs %}{% endblock %}
+{% block content_title %}<div class="panel-tytul"><p class="panel-dzial">{{ dzial_pracownika }}</p><h1>Zgłoszenia</h1><p class="panel-opis">{% if panel_reklamacji %}Kliknij wiersz, aby otworzyć treść i przydział zgłoszenia.{% else %}Kliknij wiersz, aby otworzyć szczegóły.{% endif %}</p></div>{% endblock %}
+{% block content %}
+    <nav class="panel-zakladki" aria-label="Widoki zgłoszeń">
+    {% for zakladka in zakladki %}<a href="{{ zakladka.url }}" class="panel-zakladka{% if zakladka.aktywna %} aktywna{% endif %}"{% if zakladka.aktywna %} aria-current="page"{% endif %}>{{ zakladka.nazwa }} <span>{{ zakladka.liczba }}</span></a>{% endfor %}
+    </nav>
+    {{ block.super }}
+    {% if not panel_reklamacji %}<p class="panel-podpowiedz">Zaznacz zgłoszenie i wybierz akcję, aby rozpocząć lub zakończyć obsługę. Status zmienia się tylko w Twoim dziale.</p>{% endif %}
+{% endblock %}
+{% block filters %}{% endblock %}

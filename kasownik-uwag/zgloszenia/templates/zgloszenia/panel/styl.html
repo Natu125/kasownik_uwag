@@ -1,0 +1,110 @@
+<style>
+/* Ta sama paleta i typografia co w formularzu pasażera. Tylko panel działów. */
+:root, html[data-theme="dark"], html[data-theme="light"] {
+    --zolty: #fcf299; --akcent: #ffe75c; --czarny: #000; --bialy: #fff;
+    --font-family-primary: Arial, Helvetica, sans-serif;
+    --primary: #000; --secondary: #000; --accent: var(--akcent);
+    --body-bg: var(--zolty); --body-fg: #000; --body-quiet-color: #555;
+    --body-loud-color: #000; --header-bg: #000; --header-color: #fff;
+    --header-link-color: #fff; --link-fg: #000; --link-hover-color: #444;
+    --link-selected-fg: #000; --hairline-color: #e7e7e7; --border-color: #ccc;
+    --darkened-bg: #f7f7f7; --selected-bg: #eee; --selected-row: #fff3ad;
+    --button-bg: #000; --button-hover-bg: #333; --default-button-bg: #000;
+    --default-button-hover-bg: #333; --close-button-bg: #000;
+    --breadcrumbs-bg: var(--zolty); --breadcrumbs-fg: #333; --breadcrumbs-link-fg: #000;
+    --object-tools-bg: #444; --object-tools-hover-bg: #000;
+    color-scheme: light;
+}
+body { font: 16px/1.6 Arial, Helvetica, sans-serif; }
+#header { min-height: 78px; box-sizing: border-box; padding: 22px 36px; gap: 20px; border-bottom: 5px solid var(--akcent); }
+#site-name { font: 700 24px/1.4 Arial, Helvetica, sans-serif; letter-spacing: -.6px; }
+#site-name a:link, #site-name a:visited { color: #fff; }
+#user-tools { font-size: 13px; letter-spacing: normal; text-transform: none; line-height: 1.8; }
+#logout-form button { font: inherit; }
+#content { box-sizing: border-box; width: 100%; max-width: 1400px; margin: auto; padding: 40px 36px; }
+#content h1 { margin: 0 0 12px; color: #000; font-size: clamp(30px, 4vw, 42px); font-weight: 700; line-height: 1.15; letter-spacing: -1.2px; }
+.panel-tytul { margin-bottom: 28px; }
+.panel-dzial { margin: 0 0 8px; font-size: 14px; font-weight: 700; }
+.panel-opis { margin: 0; max-width: 850px; color: #333; font-size: 15px; line-height: 1.6; }
+.panel-zakladki { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 22px; }
+.panel-zakladka { display: inline-flex; align-items: center; gap: 12px; padding: 10px 18px; border: 1px solid rgba(0,0,0,.24); border-radius: 28px; background: #fff; color: #000; font-size: 14px; font-weight: 700; }
+.panel-zakladka span { min-width: 22px; padding: 1px 6px; border-radius: 12px; background: #f0f0f0; text-align: center; font-size: 12px; }
+.panel-zakladka:hover { background: var(--akcent); color: #000; border-color: #000; }
+.panel-zakladka.aktywna { color: #fff; background: #000; border-color: #000; }
+.panel-zakladka.aktywna span { background: var(--akcent); color: #000; }
+#changelist, .change-form .module, .submit-row {
+    border: 0; border-radius: 16px; background: #fff; box-shadow: 0 8px 26px rgba(0,0,0,.07);
+}
+#changelist { overflow: hidden; }
+#changelist.filtered { display: block; min-height: 0; }
+#changelist .changelist-form-container { width: 100%; }
+#changelist #toolbar { margin: 0; padding: 22px 24px; border-bottom: 1px solid #e7e7e7; background: #fff; }
+#changelist #toolbar form input[type=text] { box-sizing: border-box; min-height: 44px; padding: 10px 14px; border: 1px solid #aaa; border-radius: 8px; background: #fff; color: #000; font: 14px Arial, Helvetica, sans-serif; }
+#changelist #toolbar form input[type=submit], #changelist .actions .button,
+.submit-row input[type=submit], .submit-row a.closelink {
+    box-sizing: border-box; min-height: 44px; padding: 10px 20px; border: 2px solid #000;
+    border-radius: 28px; background: #000; color: #fff; font: 700 14px/1.4 Arial, Helvetica, sans-serif; cursor: pointer;
+}
+#changelist #toolbar form input[type=submit]:hover, #changelist .actions .button:hover,
+.submit-row input[type=submit]:hover, .submit-row a.closelink:hover { background: var(--akcent); color: #000; }
+#changelist .actions { padding: 14px 24px; background: #fafafa; border-bottom: 1px solid #e7e7e7; }
+#changelist .actions label { font-size: 14px; color: #333; }
+#changelist .actions select { height: 44px; padding: 8px 12px; border: 1px solid #aaa; border-radius: 8px; background: #fff; color: #000; font: 14px Arial, Helvetica, sans-serif; }
+#changelist table thead th { padding: 14px; background: #f7f7f7; color: #555; font-size: 11px; letter-spacing: .3px; }
+#changelist table tbody td, #changelist table tbody th { padding: 20px 14px; border-bottom: 1px solid #e7e7e7; vertical-align: middle; line-height: 1.6; }
+#changelist table tbody tr { background: #fff; }
+#changelist table tbody tr.wiersz-zgloszenia { cursor: pointer; }
+#changelist table tbody tr.wiersz-zgloszenia:hover, #changelist table tbody tr:focus-within { background: #fffbea; }
+#changelist table tbody tr.selected { background: #fff3ad; }
+#changelist table .action-checkbox { cursor: default; }
+#changelist table .field-skrot_tresci { min-width: 210px; max-width: 420px; white-space: normal; }
+#changelist table .field-utworzono { color: #555; font-size: 12px; }
+#changelist table .field-podglad_zgloszenia a { display: inline-block; padding: 4px 0; }
+#changelist .paginator { padding: 20px 24px; border-top: 0; background: #fff; }
+.status { display: inline-block; white-space: nowrap; padding: 5px 11px; border-radius: 14px; font-size: 12px; font-weight: 700; }
+.status-nowe { background: var(--zolty); color: #503c00; }
+.status-odczytane { background: #eeeeef; color: #4a4a50; }
+.status-w_trakcie { background: #e5edf8; color: #294d7d; }
+.status-zamkniete { background: #e5f1e8; color: #2f6140; }
+.panel-podpowiedz { margin-top: 18px; color: #444; font-size: 13px; }
+.panel-meta { margin: 0 0 26px; color: #444; font-size: 14px; }
+.change-form .panel-opis { margin-bottom: 24px; }
+.change-form .module { margin-bottom: 24px; }
+.change-form .module h2, .inline-group h2 {
+    margin: 0; padding: 20px 24px; border-radius: 16px 16px 0 0; border-bottom: 1px solid #e7e7e7;
+    background: #fff; color: #000; font: 700 18px/1.4 Arial, Helvetica, sans-serif;
+}
+.form-row { padding: 20px 24px; }
+.form-row label { font-weight: 700; color: #000; }
+.field-wymaga_weryfikacji label { width: auto; }
+.form-row .readonly { line-height: 1.7; overflow-wrap: anywhere; }
+.field-tresc .readonly { max-width: 850px; }
+.change-form .inline-group .tabular { overflow-x: auto; }
+.change-form .inline-group table th, .change-form .inline-group table td { padding: 14px; vertical-align: middle; }
+.change-form .inline-group table tbody tr { background: #fff; }
+.change-form .inline-group table th.original, .change-form .inline-group table td.original { width: 0; padding: 0; }
+/* Ten opis powtarza nazwę działu i status z sąsiednich kolumn. */
+.change-form .inline-group .tabular td.original p { display: none; }
+.change-form .inline-group .add-row td { border-radius: 0 0 16px 16px; background: #fafafa; }
+.change-form .inline-group .add-row a { color: #000; font-weight: 700; }
+.change-form input:not([type=checkbox]):not([type=hidden]):not([type=submit]), .change-form textarea, .change-form select {
+    box-sizing: border-box; min-height: 44px; padding: 10px 12px; border: 1px solid #aaa; border-radius: 8px; background: #fff; color: #000; font: 14px/1.4 Arial, Helvetica, sans-serif;
+}
+.change-form select { height: 44px; }
+.submit-row { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 16px; padding: 24px; }
+.submit-row .panel-powrot { color: #000; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
+input:focus-visible, select:focus-visible, textarea:focus-visible, a:focus-visible, button:focus-visible { outline: 2px solid #000; outline-offset: 3px; }
+@media (max-width: 767px) {
+    #header { padding: 18px 20px; }
+    #content { padding: 28px 14px; }
+    #content h1 { font-size: 30px; }
+    .panel-zakladki { gap: 8px; }
+    .panel-zakladka { padding: 9px 13px; gap: 8px; }
+    #changelist #toolbar, #changelist .actions { padding: 16px; }
+    #changelist #toolbar form input[type=text] { box-sizing: border-box; max-width: 100%; width: 100%; }
+    #changelist .actions select { box-sizing: border-box; max-width: 100%; }
+    #changelist table tbody td, #changelist table tbody th { padding: 16px 12px; }
+    .form-row { padding: 18px 20px; }
+    .submit-row { padding: 20px; }
+}
+</style>

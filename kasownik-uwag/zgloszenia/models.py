@@ -74,10 +74,6 @@ class Przypisanie(models.Model):
         return f"{self.zgloszenie} — {self.dzial}: {self.get_status_display()}"
 
 class ProfilPracownika(models.Model):
-    class Rola(models.TextChoices):
-        PRACOWNIK = "pracownik", "Pracownik działu"
-        KOORDYNATOR = "koordynator", "Koordynator reklamacji"
-
     uzytkownik = models.OneToOneField(
         settings.AUTH_USER_MODEL,
         on_delete=models.CASCADE,
@@ -89,12 +85,6 @@ class ProfilPracownika(models.Model):
         on_delete=models.PROTECT,
         related_name="pracownicy",
         verbose_name="dział",
-    )
-    rola = models.CharField(
-        "rola",
-        max_length=20,
-        choices=Rola.choices,
-        default=Rola.PRACOWNIK,
     )
 
     class Meta:

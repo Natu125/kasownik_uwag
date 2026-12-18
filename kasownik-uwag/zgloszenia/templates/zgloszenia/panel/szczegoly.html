@@ -1,0 +1,16 @@
+{% extends "admin/change_form.html" %}
+{% block title %}{{ original }} · {{ dzial_pracownika }} · Kasownik Uwag{% endblock %}
+{% block extrastyle %}{{ block.super }}{% include "zgloszenia/panel/styl.html" %}{% endblock %}
+{% block header %}{% include "zgloszenia/panel/naglowek.html" %}{% endblock %}
+{% block dark-mode-vars %}{% endblock %}
+{% block nav-sidebar %}{% endblock %}
+{% block content_subtitle %}{% endblock %}
+{% block breadcrumbs %}<div class="breadcrumbs"><a href="{% url 'admin:zgloszenia_zgloszenie_changelist' %}">Zgłoszenia</a> › {{ original }}</div>{% endblock %}
+{% block content_title %}<h1>{{ original }}</h1><p class="panel-meta">{{ dzial_pracownika }} · Dodano: {{ original.utworzono|date:"d.m.Y H:i" }}</p>{% endblock %}
+{% block object-tools %}{% endblock %}
+{% block form_top %}<p class="panel-opis">{% if panel_reklamacji %}Przeczytaj zgłoszenie i sprawdź przydzielone działy poniżej. Przy zmianie działu usuń poprzedni wiersz i dodaj nowy. Po zakończeniu weryfikacji odznacz „Wymaga ręcznej weryfikacji” i zapisz zmiany.{% else %}Poniżej znajdziesz treść zgłoszenia i status obsługi w Twoim dziale. Rozpoczęcie i zakończenie obsługi są dostępne na liście zgłoszeń.{% endif %}</p>{% endblock %}
+{% block submit_buttons_bottom %}
+    {% if panel_reklamacji %}<div class="submit-row"><input type="submit" value="Zapisz przydział i weryfikację" class="default" name="_save"><a class="panel-powrot" href="{% url 'admin:zgloszenia_zgloszenie_changelist' %}">Wróć do listy</a></div>
+    {% elif not has_change_permission %}<div class="submit-row"><a class="panel-powrot" href="{% url 'admin:zgloszenia_zgloszenie_changelist' %}">Wróć do listy zgłoszeń</a></div>
+    {% else %}{{ block.super }}{% endif %}
+{% endblock %}
